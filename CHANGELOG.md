@@ -9,9 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Support Biome 2.x `location.path` format (plain string) in addition to the
-  legacy 1.x format (`{ "file" => "..." }`). Previously, running against
-  Biome 2.x raised `TypeError: String does not have #dig method`.
+- Support the Biome 2.4+ `location.path` format (plain string) in addition to
+  the legacy format (`{ "file" => "..." }`). Previously, running against
+  Biome 2.4+ raised `TypeError: String does not have #dig method`.
+- Support the other Biome 2.4+ JSON reporter changes: `start`/`end` line
+  positions, plain string messages, and formatter diagnostics without a diff
+- Normalize absolute and relative diagnostic paths before matching changed files
+- Correct line resolution for multibyte UTF-8 source code with Biome < 2.4
+- Disable Biome's default 20-diagnostic output limit
+
+### Changed
+
+- Biome 1.8 and older are no longer supported: they reject `--max-diagnostics=none`
 
 ## [0.1.1] - 2026-01-12
 
