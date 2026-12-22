@@ -51,7 +51,7 @@ biome_executable: ./node_modules/.bin/biome
 | `biome_executable` | Command to run Biome           | `biome`  |
 | `cmd_line_opts`    | Additional Biome CLI options   | *(none)* |
 
-Do not put `--reporter` in `cmd_line_opts`: the runner sets it, and Biome rejects a repeated option.
+Do not put `--reporter` in `cmd_line_opts`: the runner needs Biome's JSON reporter, and Biome < 2.4 rejects a repeated option.
 
 > **Note:** File filtering is handled by Biome's own configuration (`biome.json`). Use Biome's own file selection settings (`files.includes` in Biome 2.x) to control which files are checked.
 
