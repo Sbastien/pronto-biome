@@ -8,7 +8,7 @@ Gem::Specification.new do |spec|
   spec.authors       = ['Sbastien']
   spec.email         = ['sbastien@users.noreply.github.com']
 
-  spec.summary       = 'Pronto runner for Biome linter'
+  spec.summary       = 'Pronto runner for Biome linter and formatter'
   spec.description   = 'Pronto runner for Biome, reports only on lines changed in the diff'
   spec.homepage      = 'https://github.com/Sbastien/pronto-biome'
   spec.license       = 'MIT'

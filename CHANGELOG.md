@@ -16,11 +16,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   positions, plain string messages, and formatter diagnostics without a diff
 - Normalize absolute and relative diagnostic paths before matching changed files
 - Correct line resolution for multibyte UTF-8 source code with Biome < 2.4
-- Disable Biome's default 20-diagnostic output limit
 
-### Changed
+### Security
 
-- Biome 1.8 and older are no longer supported: they reject `--max-diagnostics=none`
+- Prefix changed file paths starting with `-` with `./`. A changed file named like a
+  Biome option (e.g. `--write`) was interpreted as an option, which could
+  silence diagnostics or rewrite files in the working tree.
 
 ## [0.1.1] - 2026-01-12
 

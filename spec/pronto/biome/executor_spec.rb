@@ -255,7 +255,16 @@ RSpec.describe Pronto::Biome::Executor do
       it 'builds correct command' do
         executor.run(['/tmp/repo/app.js'])
         expect(Open3).to have_received(:capture3).with(
-          'biome', 'check', '--reporter=json', '--max-diagnostics=none', '/tmp/repo/app.js'
+          'biome', 'check', '--reporter=json', '/tmp/repo/app.js'
+        )
+      end
+    end
+
+    context 'with a file named like a Biome option' do
+      it 'prefixes it with ./ so Biome reads it as a path' do
+        executor.run(['--write', 'app.js'])
+        expect(Open3).to have_received(:capture3).with(
+          'biome', 'check', '--reporter=json', './--write', 'app.js'
         )
       end
     end
@@ -264,7 +273,7 @@ RSpec.describe Pronto::Biome::Executor do
       it 'includes all files in command' do
         executor.run(['/tmp/repo/app.js', '/tmp/repo/utils.js'])
         expect(Open3).to have_received(:capture3).with(
-          'biome', 'check', '--reporter=json', '--max-diagnostics=none', '/tmp/repo/app.js', '/tmp/repo/utils.js'
+          'biome', 'check', '--reporter=json', '/tmp/repo/app.js', '/tmp/repo/utils.js'
         )
       end
     end
@@ -275,7 +284,7 @@ RSpec.describe Pronto::Biome::Executor do
       it 'builds correct command' do
         executor.run(['/tmp/repo/app.js'])
         expect(Open3).to have_received(:capture3).with(
-          'yarn', '--silent', 'biome', 'check', '--reporter=json', '--max-diagnostics=none', '/tmp/repo/app.js'
+          'yarn', '--silent', 'biome', 'check', '--reporter=json', '/tmp/repo/app.js'
         )
       end
     end
@@ -286,7 +295,7 @@ RSpec.describe Pronto::Biome::Executor do
       it 'includes options in command' do
         executor.run(['/tmp/repo/app.js'])
         expect(Open3).to have_received(:capture3).with(
-          'biome', 'check', '--config-path=custom.json', '--reporter=json', '--max-diagnostics=none', '/tmp/repo/app.js'
+          'biome', 'check', '--config-path=custom.json', '--reporter=json', '/tmp/repo/app.js'
         )
       end
     end
@@ -295,7 +304,7 @@ RSpec.describe Pronto::Biome::Executor do
       it 'passes paths as separate arguments (no escaping needed)' do
         executor.run(['/tmp/repo/my file.js', '/tmp/repo/other file.js'])
         expect(Open3).to have_received(:capture3).with(
-          'biome', 'check', '--reporter=json', '--max-diagnostics=none', '/tmp/repo/my file.js', '/tmp/repo/other file.js'
+          'biome', 'check', '--reporter=json', '/tmp/repo/my file.js', '/tmp/repo/other file.js'
         )
       end
     end
