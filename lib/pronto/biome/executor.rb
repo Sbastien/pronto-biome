@@ -78,7 +78,7 @@ module Pronto
           'check',
           *Shellwords.split(@config.cmd_line_opts),
           '--reporter=json',
-          '--max-diagnostics=none',
+          '--', # a changed file named like an option (e.g. "--write") must stay a path
           *file_paths
         ].reject(&:empty?)
       end
