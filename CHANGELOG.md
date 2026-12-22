@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-- Pass changed file paths after a `--` separator. A changed file named like a
+- Prefix changed file paths starting with `-` with `./`. A changed file named like a
   Biome option (e.g. `--write`) was interpreted as an option, which could
   silence diagnostics or rewrite files in the working tree.
 

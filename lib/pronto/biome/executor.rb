@@ -78,10 +78,13 @@ module Pronto
           'check',
           *Shellwords.split(@config.cmd_line_opts),
           '--reporter=json',
-          '--', # a changed file named like an option (e.g. "--write") must stay a path
-          *file_paths
+          *file_paths.map { |path| safe_path(path) }
         ].reject(&:empty?)
       end
+
+      # A changed file named like an option (e.g. "--write") must stay a path.
+      # A "--" separator would be simpler, but Yarn 1 swallows it.
+      def safe_path(path) = path.start_with?('-') ? "./#{path}" : path
 
       # Parses Biome JSON output and groups diagnostics by file path.
       #
