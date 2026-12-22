@@ -19,19 +19,18 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.3'
-          bundler-cache: true
 
       - name: Build gem
         run: gem build pronto-biome.gemspec
 
       - name: Configure RubyGems Trusted Publisher
-        uses: rubygems/configure-rubygems-credentials@main
+        uses: rubygems/configure-rubygems-credentials@v2.2.0
 
       - name: Push to RubyGems
         run: gem push pronto-biome-*.gem
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: pronto-biome-*.gem
           generate_release_notes: true
